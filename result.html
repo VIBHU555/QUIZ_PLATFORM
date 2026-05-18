@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Result - QuizPro</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f0523ee, #250a50eb, #140532eb);
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #a78bfa40;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #6a11cb, #2575fc); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+        .logo-main { font-weight: 800; font-size: 16px; color: #fff; display: block; }
+        .logo-sub { font-size: 10px; color: #a78bfa; text-transform: uppercase; font-weight: 600; display: block; }
+
+        nav a { text-decoration: none; color: #d1d5db; font-weight: 600; margin-left: 20px; font-size: 15px; transition: color .2s; }
+        nav a:hover { color: #a78bfa; }
+        nav .login-btn { background: #2575fc; color: #fff; padding: 8px 18px; border-radius: 20px; }
+        nav .login-btn:hover { background: #6b11cb; }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .result-box {
+            background: #ffffffee;
+            border-radius: 20px;
+            padding: 40px 35px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 8px 30px #00000020;
+            text-align: center;
+        }
+
+        .result-box h1 { font-size: 29px; font-weight: 800; color: #1a0050; margin-bottom: 6px; }
+        .student-name { font-size: 16px; font-weight: 700; color: #4c1d95; margin-bottom: 4px; }
+        .student-email { font-size: 13px; color: #6b7280; margin-bottom: 18px; }
+        .result-box .subject-info { font-size: 15px; color: #666; margin-bottom: 30px; }
+
+        .big-score { font-size: 64px; font-weight: 900; color: #2575fc; line-height: 1; margin-bottom: 4px; }
+        .score-label { font-size: 14px; color: #888; margin-bottom: 30px; }
+
+        .stat-row { display: flex; justify-content: space-around; margin-bottom: 28px; gap: 12px; }
+        .stat-item { flex: 1; padding: 16px 10px; border-radius: 14px; }
+        .stat-item.correct { background: #d4edda; border: 2px solid #28a745; }
+        .stat-item.wrong { background: #f8d7da; border: 2px solid #dc3545; }
+        .stat-item.skipped { background: #fff3cd; border: 2px solid #ffc107; }
+
+        .stat-num { font-size: 32px; font-weight: 800; }
+        .stat-item.correct .stat-num { color: #155724; }
+        .stat-item.wrong .stat-num { color: #721c24; }
+        .stat-item.skipped .stat-num { color: #856404; }
+        .stat-text { font-size: 13px; font-weight: 600; color: #555; margin-top: 4px; }
+
+        .accuracy-bar-wrap { background: #e9ecef; border-radius: 30px; height: 14px; margin-bottom: 8px; overflow: hidden; }
+        .accuracy-bar { height: 100%; border-radius: 30px; background: linear-gradient(90deg, #28a745, #20c997); transition: width 1s ease; }
+        .accuracy-label { font-size: 13px; color: #666; margin-bottom: 28px; }
+
+        .message { font-size: 16px; font-weight: 600; color: #444; margin-bottom: 28px; padding: 14px 18px; background: #f0eaff; border-radius: 12px; border-left: 4px solid #6a11cb; }
+
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: opacity .2s, transform .2s;
+            display: inline-block;
+        }
+
+        .btn:hover { opacity: 0.88; transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, #6a11cb, #2575fc); color: #fff; }
+        .btn-outline { background: transparent; border: 2px solid #6a11cb; color: #6a11cb; }
+
+        footer { background: #0a0514f2; border-top: 2px solid #5b3fa0; padding: 22px 50px 14px; }
+
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; padding-bottom: 18px; }
+
+        .footer-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .footer-brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #6a11cb, #2575fc); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .footer-brand-text { font-weight: 800; font-size: 15px; color: #fff; display: block; }
+        .footer-brand-sub { font-size: 10px; color: #a78bfa; text-transform: uppercase; letter-spacing: .1em; display: block; }
+        .footer-tagline { font-size: 12px; color: #6b7280; margin-top: 6px; }
+
+        .footer-links-col h4 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #fff; margin-bottom: 10px; }
+        .footer-links-col a { display: block; color: #9ca3af; text-decoration: none; font-size: 13px; margin-bottom: 6px; transition: color .2s; }
+        .footer-links-col a:hover { color: #a78bfa; }
+
+        .footer-social { display: flex; gap: 8px; flex-wrap: wrap; }
+        .social-btn { color: #9ca3af; text-decoration: none; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid #2a2a3e; background: #0f0f1e; transition: color .2s, background .2s, border-color .2s; }
+        .social-btn:hover { color: #fff; background: #5b3fa0; border-color: #5b3fa0; }
+        .social-btn[title="Instagram"]:hover { background: #e1306c; border-color: #e1306c; }
+        .social-btn[title="YouTube"]:hover { background: #ff0000; border-color: #ff0000; }
+        .social-btn[title="LinkedIn"]:hover { background: #0077b5; border-color: #0077b5; }
+        .social-btn[title="GitHub"]:hover { background: #333; border-color: #555; }
+
+        hr.divider { border: none; border-top: 1px solid #1f1f2e; margin-bottom: 14px; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .footer-bottom p { color: #4b5563; font-size: 12px; }
+        .footer-bottom span { font-size: 12px; color: #4b5563; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="Quiz Generator.html" class="logo">
+            <div class="logo-icon">📝</div>
+            <div>
+                <span class="logo-main">QuizPro</span>
+                <span class="logo-sub">Practice Platform</span>
+            </div>
+        </a>
+        <nav>
+            <a href="Quiz Generator.html">Home</a>
+            <a href="Subject.html">Subjects</a>
+            <a href="About us.html">About Us</a>
+            <a href="login.html" class="login-btn">Log In</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="result-box">
+            <h1>Quiz Result 🎯</h1>
+            <p class="student-name" id="studentPerformanceName">Performance Overview</p>
+            <p class="student-email" id="studentPerformanceEmail"></p>
+            <p class="subject-info" id="subjectInfo">Loading...</p>
+
+            <div class="big-score" id="bigScore">0%</div>
+            <p class="score-label">Accuracy</p>
+
+            <div class="stat-row">
+                <div class="stat-item correct">
+                    <div class="stat-num" id="correctCount">0</div>
+                    <div class="stat-text">✅ Correct</div>
+                </div>
+                <div class="stat-item wrong">
+                    <div class="stat-num" id="wrongCount">0</div>
+                    <div class="stat-text">❌ Wrong</div>
+                </div>
+                <div class="stat-item skipped">
+                    <div class="stat-num" id="skippedCount">0</div>
+                    <div class="stat-text">⬜ Skipped</div>
+                </div>
+            </div>
+
+            <div class="accuracy-bar-wrap">
+                <div class="accuracy-bar" id="accuracyBar" style="width: 0%"></div>
+            </div>
+            <p class="accuracy-label" id="accuracyLabel">0 out of 10 answered correctly</p>
+
+            <div class="message" id="motivMessage">Loading result...</div>
+
+            <div class="btn-group">
+                <a href="Subject.html" class="btn btn-primary">Try Again</a>
+                <a href="Quiz Generator.html" class="btn btn-outline">Go Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <a href="Quiz Generator.html" class="footer-brand">
+                        <div class="footer-brand-icon">📝</div>
+                        <div>
+                            <span class="footer-brand-text">QuizPro</span>
+                            <span class="footer-brand-sub">Practice Platform</span>
+                        </div>
+                    </a>
+                    <p class="footer-tagline">Made with ❤️ by two CS students</p>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Navigate</h4>
+                    <a href="Quiz Generator.html">Home</a>
+                    <a href="Subject.html">Subjects</a>
+                    <a href="About us.html">About Us</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com" class="social-btn" title="Instagram">Instagram</a>
+                        <a href="https://www.github.com" class="social-btn" title="GitHub">GitHub</a>
+                        <a href="https://www.linkedin.com" class="social-btn" title="LinkedIn">LinkedIn</a>
+                        <a href="https://www.youtube.com" class="social-btn" title="YouTube">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 QuizPro. Built as a college project.</p>
+                <span>All subjects — Easy · Medium · Hard</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="name logo.js"></script>
+    <script src="RESULT.js"></script>
+</body>
+</html>
+
+
