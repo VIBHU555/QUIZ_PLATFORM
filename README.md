@@ -103,8 +103,8 @@ The leaderboard ranks players by their quiz scores. *(Describe your exact rule h
 
 | Name | Role |
 |------|------|
-| **Student 1** | *e.g., Frontend, UI design* |
-| **Student 2** | *e.g., Backend, database, quiz logic* |
+| Krishav Gupta |  Frontend, UI design |
+| Vibhu Parmar | Backend, database, quiz logic |
 
 ## 🗺️ Future Improvements
 
